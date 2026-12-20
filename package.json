@@ -1,0 +1,13 @@
+{
+  "name": "jihane-peace-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Romantic interactive apology and court website for Jihane",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
