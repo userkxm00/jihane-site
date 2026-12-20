@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>لوحة كريم الخاصة — متابعة جيهان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #16060b;
+    --bg-soft: #240b13;
+    --wine: #5c1d2e;
+    --wine-light: #7c2a40;
+    --ivory: #faf5ee;
+    --paper: #fffbf6;
+    --blush: #f8eae7;
+    --ink: #2b181c;
+    --muted: #765c62;
+    --gold: #b68f4a;
+    --gold-soft: #dfc080;
+    --ok: #1f7a4d;
+    --ok-bg: #e8f6ee;
+    --warn: #a05a16;
+    --warn-bg: #fdf1e2;
+    --border: rgba(182, 143, 74, 0.28);
+    --radius: 18px;
+    --shadow: 0 18px 46px rgba(10, 2, 5, 0.34);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: 'Tajawal', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(182, 143, 74, 0.16), transparent 65%),
+      radial-gradient(760px 460px at 10% 10%, rgba(124, 42, 64, 0.35), transparent 62%),
+      linear-gradient(165deg, #1b070e 0%, #2a0d17 45%, #16060b 100%);
+    color: var(--ivory);
+    line-height: 1.65;
+    padding: 0 0 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    width: min(1160px, 100% - 28px);
+    margin: 0 auto;
+  }
+  h1, h2, h3, .serif { font-family: 'Amiri', Georgia, serif; }
+
+  /* ---------- Login Gate ---------- */
+  .login-screen {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .login-card {
+    width: min(440px, 100%);
+    background: linear-gradient(180deg, #fffbf6 0%, #f8f0e6 100%);
+    color: var(--ink);
+    border-radius: 26px;
+    padding: 36px 28px 30px;
+    border: 1px solid rgba(182, 143, 74, 0.45);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+    text-align: center;
+  }
+  .crest {
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #8e2c44, #4a1222);
+    border: 2px solid var(--gold-soft);
+    display: grid;
+    place-items: center;
+    font-family: 'Amiri', serif;
+    font-size: 30px;
+    color: var(--gold-soft);
+    box-shadow: 0 10px 24px rgba(74, 18, 34, 0.35);
+  }
+  .login-card h1 {
+    font-size: 30px;
+    color: var(--wine);
+    margin-bottom: 4px;
+  }
+  .login-card .sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: right;
+    margin-bottom: 14px;
+  }
+  .field label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--wine);
+  }
+  .field input {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 13px;
+    border: 1.5px solid rgba(92, 29, 46, 0.22);
+    background: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(182, 143, 74, 0.16);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s, opacity 0.2s;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    width: 100%;
+    min-height: 48px;
+    background: linear-gradient(135deg, #6d2236, #471121);
+    color: var(--ivory);
+    border-color: rgba(223, 192, 128, 0.45);
+    box-shadow: 0 10px 22px rgba(74, 18, 34, 0.3);
+    font-size: 15px;
+  }
+  .btn-primary:hover { background: linear-gradient(135deg, #7f2940, #551629); }
+  .btn-ghost {
+    background: rgba(255, 251, 246, 0.1);
+    color: var(--ivory);
+    border-color: rgba(223, 192, 128, 0.35);
+  }
+  .btn-ghost:hover { background: rgba(255, 251, 246, 0.18); }
+  .btn-danger {
+    background: rgba(210, 65, 88, 0.22);
+    color: #ffd1d8;
+    border-color: rgba(255, 168, 182, 0.42);
+  }
+  .btn-danger:hover { background: rgba(210, 65, 88, 0.34); color: #fff; }
+  .alert {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    text-align: right;
+    line-height: 1.55;
+    display: none;
+  }
+  .alert.show { display: block; }
+  .alert-err { background: #fcebec; color: #8e1c2f; border: 1px solid #ecc2c7; }
+  .alert-warn { background: #fdf3e4; color: #7a4610; border: 1px solid #e9cda2; }
+  .env-code {
+    direction: ltr;
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    background: #231016;
+    color: #f3dfad;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  .back-link {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--wine); }
+
+  /* ---------- Dashboard Header ---------- */
+  .dash { display: none; }
+  .dash.show { display: block; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(24, 7, 13, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    margin-bottom: 24px;
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #8e2c44, #4a1222);
+    border: 1.5px solid var(--gold-soft);
+    display: grid;
+    place-items: center;
+    font-family: 'Amiri', serif;
+    font-size: 21px;
+    color: var(--gold-soft);
+    flex-shrink: 0;
+  }
+  .brand h1 { font-size: 22px; line-height: 1.15; color: var(--ivory); }
+  .brand .meta {
+    font-size: 12px;
+    color: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38c172;
+    box-shadow: 0 0 0 4px rgba(56, 193, 114, 0.2);
+    display: inline-block;
+  }
+  .dot.off { background: #e38b29; box-shadow: 0 0 0 4px rgba(227, 139, 41, 0.2); }
+  .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* ---------- Session Bar ---------- */
+  .session-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: rgba(255, 251, 246, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+  }
+  .session-bar select {
+    background: var(--ivory);
+    color: var(--ink);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    min-height: 40px;
+    max-width: 100%;
+  }
+  .session-meta {
+    font-size: 13px;
+    color: rgba(250, 245, 238, 0.85);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Empty State ---------- */
+  .empty-card {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 24px;
+    padding: 46px 24px;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .empty-card .emoji { font-size: 44px; margin-bottom: 10px; }
+  .empty-card h2 { font-size: 28px; color: var(--wine); margin-bottom: 8px; }
+  .empty-card p { color: var(--muted); max-width: 480px; margin: 0 auto 18px; }
+
+  /* ---------- KPI Grid ---------- */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi {
+    background: linear-gradient(180deg, #fffbf6 0%, #f8efe6 100%);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    border: 1px solid rgba(182, 143, 74, 0.36);
+    box-shadow: 0 12px 30px rgba(10, 2, 5, 0.22);
+  }
+  .kpi .k-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi .k-val {
+    font-family: 'Amiri', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--wine);
+    line-height: 1.25;
+  }
+  .kpi .k-val.ok { color: var(--ok); }
+  .kpi .k-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .meter {
+    height: 8px;
+    background: rgba(92, 29, 46, 0.12);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .meter > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--wine));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  /* ---------- Main Panels ---------- */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .grid-equal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .panel {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 22px;
+    padding: 22px 22px 20px;
+    border: 1px solid rgba(182, 143, 74, 0.34);
+    box-shadow: var(--shadow);
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(92, 29, 46, 0.1);
+  }
+  .panel-head h2 {
+    font-size: 22px;
+    color: var(--wine);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--blush);
+    color: var(--wine);
+    border: 1px solid rgba(92, 29, 46, 0.14);
+  }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: rgba(31, 122, 77, 0.25); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: rgba(160, 90, 22, 0.25); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 12px;
+    background: var(--blush);
+    color: var(--wine);
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid rgba(92, 29, 46, 0.14);
+  }
+  .chip.gold {
+    background: #fcf4e3;
+    border-color: rgba(182, 143, 74, 0.42);
+    color: #6b4d18;
+  }
+  .quote-box {
+    background: #fcf7f0;
+    border-right: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .quote-box strong {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .sig-preview {
+    margin-top: 12px;
+    background: #fff;
+    border: 1.5px dashed rgba(182, 143, 74, 0.55);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+  }
+  .sig-preview img {
+    max-width: 100%;
+    max-height: 150px;
+    display: block;
+    margin: 0 auto;
+  }
+  .sig-preview span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ---------- Lists ---------- */
+  .check-list { display: flex; flex-direction: column; gap: 9px; }
+  .check-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: #faf4ec;
+    border: 1px solid rgba(92, 29, 46, 0.08);
+    font-size: 14px;
+  }
+  .check-row.done { background: var(--ok-bg); border-color: rgba(31, 122, 77, 0.22); }
+  .check-row .title { font-weight: 700; color: var(--ink); }
+  .check-row .status { font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .check-row.done .status { color: var(--ok); }
+  .check-row:not(.done) .status { color: var(--muted); }
+
+  .kv-list { display: flex; flex-direction: column; gap: 8px; }
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #faf4ec;
+    font-size: 13.5px;
+  }
+  .kv span:first-child { color: var(--muted); font-weight: 500; }
+  .kv span:last-child { color: var(--ink); font-weight: 700; text-align: left; }
+
+  .fav-note {
+    background: #fff4f1;
+    border: 1px solid rgba(182, 143, 74, 0.28);
+    border-radius: 12px;
+    padding: 10px 13px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+  }
+  .mem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .mem-card {
+    background: #faf4ec;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(182, 143, 74, 0.25);
+  }
+  .mem-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
+  .mem-card .mem-body { padding: 11px 12px; font-size: 13px; }
+  .mem-card h4 { color: var(--wine); font-size: 15px; margin-bottom: 2px; }
+
+  /* ---------- Timeline ---------- */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 460px;
+    overflow-y: auto;
+    padding-left: 4px;
+  }
+  .ev {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: #faf4ec;
+    border-right: 3px solid var(--gold);
+    font-size: 13.5px;
+  }
+  .ev.important {
+    background: #eef8f2;
+    border-right-color: var(--ok);
+  }
+  .ev .ev-label { font-weight: 700; color: var(--ink); }
+  .ev .ev-detail { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .ev .ev-time {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+  }
+  .muted-txt { color: var(--muted); font-size: 13.5px; }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(90px);
+    background: #2b0d16;
+    color: var(--ivory);
+    border: 1px solid var(--gold);
+    border-radius: 99px;
+    padding: 10px 20px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease;
+    z-index: 90;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 960px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-2, .grid-equal { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .wrap { width: min(100% - 20px, 1160px); }
+    .panel { padding: 18px 16px; border-radius: 18px; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi { padding: 14px 12px; }
+    .kpi .k-val { font-size: 21px; }
+    .ev { flex-direction: column; gap: 4px; }
+    .topbar-inner { gap: 10px; }
+    .actions .btn { padding: 8px 12px; font-size: 13px; min-height: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== LOGIN SCREEN ==================== -->
+<section class="login-screen" id="login-screen">
+  <div class="login-card">
+    <div class="crest">ك</div>
+    <h1>لوحة كريم الخاصة</h1>
+    <p class="sub">واجهة سرية لمتابعة اختيارات جيهان وردّ فعلها مباشرة من Supabase</p>
+
+    <form id="login-form" autocomplete="off">
+      <div class="field">
+        <label for="pw-input">كلمة السر</label>
+        <input id="pw-input" type="password" placeholder="أدخل كلمة سر اللوحة…" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary" id="login-btn">دخول للوحة ←</button>
+    </form>
+
+    <div class="alert alert-err" id="login-err"></div>
+    <div class="alert alert-warn" id="setup-warn"></div>
+
+    <a class="back-link" href="/">← الرجوع لموقع جيهان</a>
+  </div>
+</section>
+
+<!-- ==================== DASHBOARD ==================== -->
+<main class="dash" id="dashboard">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">ك</div>
+        <div>
+          <h1>لوحة كريم الخاصة</h1>
+          <div class="meta">
+            <span class="dot" id="conn-dot"></span>
+            <span id="conn-text">جاري الاتصال…</span>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <a href="/" class="btn btn-ghost" target="_blank" rel="noopener">معاينة الموقع</a>
+        <button type="button" class="btn btn-ghost" id="btn-refresh">تحديث ↻</button>
+        <button type="button" class="btn btn-ghost" id="btn-logout">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="alert alert-warn" id="dash-setup-warn" style="margin-bottom:18px;"></div>
+
+    <div class="session-bar" id="session-bar" style="display:none;">
+      <div class="session-meta">
+        <strong>الجلسة:</strong>
+        <select id="session-select" aria-label="اختر الجلسة"></select>
+        <span id="session-updated"></span>
+      </div>
+      <button type="button" class="btn btn-danger" id="btn-delete-session" style="min-height:38px;padding:6px 14px;font-size:13px;">حذف الجلسة</button>
+    </div>
+
+    <div id="empty-state" class="empty-card" style="display:none;">
+      <div class="emoji">💌</div>
+      <h2>مازال ما دخلتش جيهان بعد</h2>
+      <p>أول ما تفتح الرابط ولا تختار مزاجها ولا تضغط على أي زر، كلشي يبان هنا أوتوماتيكياً (يحدّث كل 20 ثانية).</p>
+      <button type="button" class="btn btn-primary" style="width:auto;padding:0 26px;" id="btn-empty-refresh">فحص الآن</button>
+    </div>
+
+    <div id="content-area" style="display:none;">
+      <!-- KPIs -->
+      <section class="kpi-grid">
+        <div class="kpi">
+          <div class="k-label">حالة المسامحة</div>
+          <div class="k-val" id="kpi-forgiven">—</div>
+          <div class="k-sub" id="kpi-forgiven-sub">—</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">نسبة الرضا</div>
+          <div class="k-val" id="kpi-score">0%</div>
+          <div class="meter"><span id="kpi-score-bar" style="width:0%"></span></div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">المزاج لي اختارتو</div>
+          <div class="k-val" style="font-size:21px;" id="kpi-mood">ما اختارتش بعد</div>
+          <div class="k-sub" id="kpi-mad-count">ضغطت «مازال زعفانة»: 0 مرة</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">حكم المحكمة والتوقيع</div>
+          <div class="k-val" style="font-size:21px;" id="kpi-verdict">—</div>
+          <div class="k-sub" id="kpi-sig-sub">—</div>
+        </div>
+      </section>
+
+      <!-- Court + Treaty -->
+      <section class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>⚖️ قرار المحكمة والأحكام</h2>
+            <span class="badge" id="verdict-badge">قيد الانتظار</span>
+          </div>
+          <div class="muted-txt" style="margin-bottom:6px;font-weight:700;">العقوبات / الطلبات المختارة:</div>
+          <div class="chips" id="punishments-list"></div>
+          <div class="quote-box" id="custom-punish-box" style="display:none;">
+            <strong>طلب خاص كتباتو هي:</strong>
+            <div id="custom-punish-text"></div>
+          </div>
+          <div class="quote-box" id="judge-note-box" style="display:none;">
+            <strong>كلمة القاضية (ملاحظتها ليك):</strong>
+            <div id="judge-note-text"></div>
+          </div>
+          <div class="sig-preview" id="sig-preview">
+            <span>مازال ما وقّعتش على العقد بعد.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>📜 معاهدة عدم العناد</h2>
+            <span class="badge" id="treaty-badge">0/4</span>
+          </div>
+          <div class="check-list" id="treaty-list"></div>
+
+          <div class="panel-head" style="margin-top:20px;">
+            <h2>💌 خطوات القراءة</h2>
+            <span class="badge" id="steps-badge">—</span>
+          </div>
+          <div class="kv-list" id="steps-list"></div>
+        </div>
+      </section>
+
+      <!-- Coupons + Surprises -->
+      <section class="grid-equal">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>🎟️ الكوبونات المحجوزة</h2>
+            <span class="badge" id="coupons-badge">0/4</span>
+          </div>
+          <div class="check-list" id="coupons-list"></div>
+
+          <div class="panel-head" style="margin-top:20px;">
+            <h2>⚙️ تفضيلات وبيانات التخصيص</h2>
+          </div>
+          <div class="kv-list" id="config-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>🌹 المفاجآت والرسائل</h2>
+            <span class="badge" id="surprises-badge">—</span>
+          </div>
+          <div class="muted-txt" style="margin-bottom:6px;font-weight:700;">أظرف «افتحيها كي…»:</div>
+          <div class="check-list" id="ow-list" style="margin-bottom:14px;"></div>
+
+          <div class="muted-txt" style="margin-bottom:6px;font-weight:700;">الوردات الخمسة المجمّعة:</div>
+          <div class="chips" id="roses-list"></div>
+
+          <div class="kv-list" id="bouquet-jar-meta" style="margin:10px 0 14px;"></div>
+
+          <div class="muted-txt" style="margin-bottom:6px;font-weight:700;">رسائل الجرة لي حطتهم في المفضلة ❤️:</div>
+          <div id="fav-notes-list"></div>
+        </div>
+      </section>
+
+      <!-- Custom Memories -->
+      <section class="panel" id="memories-panel" style="margin-bottom:16px;display:none;">
+        <div class="panel-head">
+          <h2>📸 ذكريات جديدة زادتها جيهان</h2>
+          <span class="badge ok" id="memories-badge">0</span>
+        </div>
+        <div class="mem-grid" id="memories-grid"></div>
+      </section>
+
+      <!-- Timeline -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>🕒 سجل النشاط الكامل</h2>
+          <span class="badge" id="events-badge">0 حدث</span>
+        </div>
+        <div class="timeline" id="events-list"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const MOOD_LABELS = {
+    mad: '🥺 مازال زعفانة',
+    calm: '🌤️ بديت نهدى شوية',
+    coffee: '☕ باغية قهوة قبل كلش',
+    ready: '🤍 قلبي طيّب ومستعدة'
+  };
+
+  const PUNISH_LABELS = {
+    coffee: '☕ قهوتها المفضلة على حسابي',
+    dinner: '🍽️ عشوة في بلاصة من اختيارها',
+    flowers: '🌹 بوكي ورد ورسالة بخط اليد',
+    walk: '🍦 مشوار حلو وتحلية ليلية',
+    queen: '🤫 يوم كامل بلا عناد',
+    hug: '💌 اعتذار مباشر وجه لوجه'
+  };
+
+  const TREATY_LABELS = [
+    'المادة 01 — قاعدة الإنصات الأولى',
+    'المادة 02 — ممنوع التصحيح التلقائي',
+    'المادة 03 — قانون «تعاندنيش»',
+    'المادة 04 — حق الهدوء والمساحة'
+  ];
+
+  const COUPON_LABELS = {
+    'c-coffee': 'كوبون قهوة وحلوى فاخرة',
+    'c-dinner': 'كوبون عشوة على ذوقك',
+    'c-right': 'جوكر «عندك الحق» ×3',
+    'c-walk': 'كوبون مشوار هادئ بلا تيليفون'
+  };
+
+  const OW_LABELS = {
+    'ow-mad': '🥺 كي تكوني زعفانة مني',
+    'ow-tired': '🌙 كي تكوني تعبانة ولا متقلقة',
+    'ow-loved': '💎 كي تحبي تعرفي شحال تهمني',
+    'ow-laugh': '✨ كي تحبي تضحكي شوية'
+  };
+
+  const ROSE_LABELS = {
+    r1: '🌹 وردة الإنصات',
+    r2: '🌷 وردة الهدوء',
+    r3: '🌸 وردة اللطف',
+    r4: '🌺 وردة الضحكة',
+    r5: '💐 وردة الاحترام'
+  };
+
+  const JAR_NOTES = [
+    'ضحكتك فيها سر… تخلي الدنيا كامل تبان خفيفة وساهلة.',
+    'تستاهلي واحد يسمعلك بقلبو قبل وذنيه، وأنا نحاول نكون هو كل يوم.',
+    'يا حظ الأيام لي تبدا وتكمل بحضورك وكلامك الطيّب.',
+    'لو كان للذوق عنوان، رايح يكون طريقة هضرتك وتفاصيلك الصغيرة.',
+    'حتى كي تكوني مقلقة، تبقى طيبة قلبك باينة في كل تصرف.',
+    'وعد صغير: المرة الجاية كي تقولي «تعاندنيش»، نسكت ونبتسم فورا.',
+    'مكانك في القلب ثابت، ما يبدلو لا نقاش ولا سوء تفاهم صغير.',
+    'أنتي نوع الناس لي يخلو الحاضر دافئ والغدوة يبان أحلى.',
+    'كي تقولي «خليني»، راهي رسالة نسمعها بعقلي وباحترام، ماشي بعناد.',
+    'فنجان قهوة معاك وحدك أحسن من ألف سهرة فيها ضجيج.',
+    'شكرا على صبرك معايا، وعلى كل مرة عطيتيني فيها فرصة نشرحلك.',
+    'يا رب كل دعوة في خاطرك تقضي قريب، وتفرحي أكثر ما تتخيلي.',
+    'تفاصيلك الصغيرة — ضحكتك، ردّة فعلك، ذوقك — هي لي تميزك ديما.',
+    'ما كاين حتى جدال في الدنيا يستاهل يسرق راحة بالك ولا دقيقة وحدة.',
+    'لو كان عندي وردة على كل مرة فكرت فيك… راهي الدار كاملة جنان.',
+    'حقك عليا تكوني ديما مقدّرة ومسموعة ومطمئنة… هادا أقل واجب.',
+    'أحلى حاجة في الحياة هي كي يلقى الواحد قلب يشبه قلبك الطيب.',
+    'اليوم نختارو اللطف، ونخلو العناد ورا ظهرنا إلى الأبد 🤍'
+  ];
+
+  const IMPORTANT_EVENTS = new Set(['forgive', 'verdict_issue', 'signature_save', 'mood_select', 'coupon_redeem', 'bouquet_reveal']);
+
+  let allSessions = [];
+  let allEvents = [];
+  let activeSessionId = '';
+  let refreshTimer = null;
+
+  const $ = (s) => document.querySelector(s);
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return '—';
+    try {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 19);
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    } catch {
+      return String(iso).slice(0, 19).replace('T', ' ');
+    }
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function showSetupHint(el, configured) {
+    const missing = [];
+    if (!configured?.password) missing.push('KARIM_PASSWORD=اختَر_كلمة_سر_قوية');
+    if (!configured?.supabase) {
+      missing.push('SUPABASE_URL=https://...');
+      missing.push('SUPABASE_SECRET_KEY=sb_secret_...');
+    }
+    if (!missing.length) {
+      el.classList.remove('show');
+      return;
+    }
+    el.innerHTML = '⚠️ <strong>يلزم تضيف هاد المتغيرات في Railway → Variables:</strong>' +
+      '<div class="env-code">' + missing.map(esc).join('\n') + '</div>';
+    el.classList.add('show');
+  }
+
+  function showLogin() {
+    $('#dashboard').classList.remove('show');
+    $('#login-screen').style.display = 'flex';
+    clearInterval(refreshTimer);
+    refreshTimer = null;
+  }
+
+  function showDashboard() {
+    $('#login-screen').style.display = 'none';
+    $('#dashboard').classList.add('show');
+    if (!refreshTimer) {
+      refreshTimer = setInterval(() => loadData(true), 20000);
+    }
+  }
+
+  async function checkStatus() {
+    try {
+      const r = await fetch('/api/karim/status', { cache: 'no-store' });
+      const data = await r.json();
+      showSetupHint($('#setup-warn'), data.configured);
+      if (data.authenticated) {
+        showDashboard();
+        await loadData(false);
+      } else {
+        showLogin();
+      }
+    } catch {
+      showLogin();
+    }
+  }
+
+  async function loadData(silent = false) {
+    try {
+      const r = await fetch('/api/karim/data', { cache: 'no-store' });
+      if (r.status === 401) {
+        showLogin();
+        return;
+      }
+      const data = await r.json();
+      if (!data.ok) {
+        $('#conn-dot').classList.add('off');
+        $('#conn-text').textContent = data.error === 'supabase_not_configured'
+          ? 'Supabase غير مربوط بعد (أضف المتغيرات في Railway)'
+          : 'تعذر جلب البيانات من Supabase';
+        if (data.error === 'supabase_not_configured') {
+          showSetupHint($('#dash-setup-warn'), { password: true, supabase: false });
+        }
+        return;
+      }
+
+      $('#dash-setup-warn').classList.remove('show');
+      $('#conn-dot').classList.remove('off');
+      $('#conn-text').textContent = `متصل بـ Supabase ✓ — آخر تحديث ${fmtTime(new Date().toISOString()).split(' ').pop()}`;
+
+      allSessions = Array.isArray(data.sessions) ? data.sessions : [];
+      allEvents = Array.isArray(data.events) ? data.events : [];
+
+      if (!allSessions.length) {
+        $('#session-bar').style.display = 'none';
+        $('#content-area').style.display = 'none';
+        $('#empty-state').style.display = 'block';
+        return;
+      }
+
+      $('#empty-state').style.display = 'none';
+      $('#session-bar').style.display = 'flex';
+      $('#content-area').style.display = 'block';
+
+      if (!activeSessionId || !allSessions.some((s) => s.session_id === activeSessionId)) {
+        activeSessionId = allSessions[0].session_id;
+      }
+
+      const sel = $('#session-select');
+      sel.innerHTML = allSessions.map((s, i) => {
+        const tag = s.forgiven ? '🤍 سامحاتك' : (s.mood_key ? (MOOD_LABELS[s.mood_key] || s.mood_key) : 'زيارة');
+        const dev = s.device_info ? ` · ${s.device_info}` : '';
+        const name = s.her_name || 'جيهان';
+        return `<option value="${esc(s.session_id)}" ${s.session_id === activeSessionId ? 'selected' : ''}>${i === 0 ? '★ ' : ''}${esc(name)}${esc(dev)} — ${esc(tag)}</option>`;
+      }).join('');
+
+      renderSession(allSessions.find((s) => s.session_id === activeSessionId));
+      if (!silent) toast('تم تحديث البيانات ✓');
+    } catch {
+      $('#conn-dot').classList.add('off');
+      $('#conn-text').textContent = 'انقطع الاتصال مؤقتاً — جاري إعادة المحاولة';
+    }
+  }
+
+  function renderSession(s) {
+    if (!s) return;
+    $('#session-updated').innerHTML = `آخر نشاط: <span dir="ltr" style="unicode-bidi:isolate;">${esc(fmtTime(s.updated_at))}</span> ${s.device_info ? '· ' + esc(s.device_info) : ''}`;
+
+    // KPIs
+    const kpiForg = $('#kpi-forgiven');
+    if (s.forgiven) {
+      kpiForg.textContent = 'سامحاتك 🤍';
+      kpiForg.classList.add('ok');
+      $('#kpi-forgiven-sub').textContent = s.forgive_date || 'تمت المسامحة!';
+    } else {
+      kpiForg.textContent = 'مازال تفكر…';
+      kpiForg.classList.remove('ok');
+      $('#kpi-forgiven-sub').textContent = 'ما ضغطتش على «سامحاتك» بعد';
+    }
+
+    const score = Number(s.happiness_score) || 0;
+    $('#kpi-score').textContent = `${score}%`;
+    $('#kpi-score-bar').style.width = `${Math.max(0, Math.min(100, score))}%`;
+
+    $('#kpi-mood').textContent = s.mood_key ? (MOOD_LABELS[s.mood_key] || s.mood_label || s.mood_key) : 'ما اختارتش بعد';
+    $('#kpi-mad-count').textContent = `ضغطت «مازال زعفانة»: ${Number(s.still_mad_count) || 0} مرة`;
+
+    $('#kpi-verdict').textContent = s.verdict_issued ? 'صدر الحكم ⚖️' : 'مازال ما صدرش';
+    $('#kpi-sig-sub').textContent = s.signature_data ? `موقّع رسمياً ✓ ${s.verdict_date || ''}` : 'بدون توقيع بعد';
+
+    // Court & Punishments
+    const vb = $('#verdict-badge');
+    vb.textContent = s.verdict_issued ? `صدر: ${s.verdict_date || '✓'}` : 'قيد الانتظار';
+    vb.className = 'badge ' + (s.verdict_issued ? 'ok' : 'warn');
+
+    const picks = Array.isArray(s.selected_punishments) ? s.selected_punishments : [];
+    $('#punishments-list').innerHTML = picks.length
+      ? picks.map((id) => `<span class="chip">${esc(PUNISH_LABELS[id] || id)}</span>`).join('')
+      : '<span class="muted-txt">ما اختارت حتى عقوبة بعد.</span>';
+
+    if (s.custom_punishment && s.custom_punishment.trim()) {
+      $('#custom-punish-box').style.display = 'block';
+      $('#custom-punish-text').textContent = s.custom_punishment;
+    } else {
+      $('#custom-punish-box').style.display = 'none';
+    }
+
+    if (s.judge_note && s.judge_note.trim()) {
+      $('#judge-note-box').style.display = 'block';
+      $('#judge-note-text').textContent = s.judge_note;
+    } else {
+      $('#judge-note-box').style.display = 'none';
+    }
+
+    const sigWrap = $('#sig-preview');
+    if (s.signature_data && String(s.signature_data).startsWith('data:image/png;base64,')) {
+      sigWrap.innerHTML = `<img src="${esc(s.signature_data)}" alt="توقيع جيهان"><span>توقيع ${esc(s.her_name || 'جيهان')} على عقد عدم العناد</span>`;
+    } else {
+      sigWrap.innerHTML = '<span>مازال ما وقّعتش على العقد بعد.</span>';
+    }
+
+    // Treaty
+    const treaty = Array.isArray(s.treaty) ? s.treaty : [false, false, false, false];
+    const treatyDone = treaty.filter(Boolean).length;
+    $('#treaty-badge').textContent = `${treatyDone}/4`;
+    $('#treaty-badge').className = 'badge ' + (treatyDone === 4 ? 'ok' : '');
+    $('#treaty-list').innerHTML = TREATY_LABELS.map((lbl, i) => `
+      <div class="check-row ${treaty[i] ? 'done' : ''}">
+        <span class="title">${esc(lbl)}</span>
+        <span class="status">${treaty[i] ? 'مفعّلة ✓' : 'غير مفعّلة'}</span>
+      </div>
+    `).join('');
+
+    // Steps
+    const doneSteps = [s.envelope_opened, s.letter_read, s.promise_stamped].filter(Boolean).length;
+    $('#steps-badge').textContent = `${doneSteps}/3`;
+    $('#steps-list').innerHTML = `
+      <div class="kv"><span>فتحت الظرف المختوم</span><span>${s.envelope_opened ? 'إيه ✓' : 'لا'}</span></div>
+      <div class="kv"><span>كملت قراءة الرسالة</span><span>${s.letter_read ? 'إيه ✓' : 'لا'}</span></div>
+      <div class="kv"><span>طبعت ختم الوعد</span><span>${s.promise_stamped ? 'إيه ✓' : 'لا'}</span></div>
+      <div class="kv"><span>أول زيارة مسجلة</span><span dir="ltr" style="unicode-bidi:isolate;">${esc(fmtTime(s.created_at))}</span></div>
+    `;
+
+    // Coupons
+    const redeemed = s.redeemed_coupons && typeof s.redeemed_coupons === 'object' ? s.redeemed_coupons : {};
+    const redIds = Object.keys(COUPON_LABELS);
+    const redCount = redIds.filter((id) => redeemed[id]).length;
+    $('#coupons-badge').textContent = `${redCount}/${redIds.length}`;
+    $('#coupons-badge').className = 'badge ' + (redCount > 0 ? 'ok' : '');
+    $('#coupons-list').innerHTML = redIds.map((id) => `
+      <div class="check-row ${redeemed[id] ? 'done' : ''}">
+        <span class="title">${esc(COUPON_LABELS[id])}</span>
+        <span class="status">${redeemed[id] ? 'محجوز ✓ ' + esc(redeemed[id]) : 'غير مستعمل'}</span>
+      </div>
+    `).join('');
+
+    // Config
+    const cfg = s.config && typeof s.config === 'object' ? s.config : {};
+    $('#config-list').innerHTML = `
+      <div class="kv"><span>الاسم</span><span>${esc(cfg.herName || s.her_name || 'جيهان')}</span></div>
+      <div class="kv"><span>المرسل</span><span>${esc(cfg.senderName || s.sender_name || '—')}</span></div>
+      <div class="kv"><span>القهوة المفضلة</span><span>${esc(cfg.favCoffee || 'غير محددة')}</span></div>
+      <div class="kv"><span>الوردة المفضلة</span><span>${esc(cfg.favFlower || 'غير محددة')}</span></div>
+      <div class="kv"><span>المكان المفضل</span><span>${esc(cfg.favPlace || 'غير محدد')}</span></div>
+      <div class="kv"><span>الرسالة السرية</span><span>${esc(cfg.secretNote || 'الرسالة الافتراضية')}</span></div>
+    `;
+
+    // Surprises
+    const ow = s.opened_envelopes && typeof s.opened_envelopes === 'object' ? s.opened_envelopes : {};
+    const owKeys = Object.keys(OW_LABELS);
+    const owCount = owKeys.filter((k) => ow[k]).length;
+    const roses = s.collected_roses && typeof s.collected_roses === 'object' ? s.collected_roses : {};
+    const roseCount = Object.keys(ROSE_LABELS).filter((k) => roses[k]).length;
+    $('#surprises-badge').textContent = `أظرف ${owCount}/4 · ورد ${roseCount}/5`;
+
+    $('#ow-list').innerHTML = owKeys.map((k) => `
+      <div class="check-row ${ow[k] ? 'done' : ''}">
+        <span class="title">${esc(OW_LABELS[k])}</span>
+        <span class="status">${ow[k] ? 'انفتحت ✓' : 'مسكّرة'}</span>
+      </div>
+    `).join('');
+
+    $('#roses-list').innerHTML = Object.keys(ROSE_LABELS).map((k) =>
+      `<span class="chip ${roses[k] ? 'gold' : ''}" style="opacity:${roses[k] ? '1' : '0.42'}">${esc(ROSE_LABELS[k])} ${roses[k] ? '✓' : ''}</span>`
+    ).join('');
+
+    const drawn = Array.isArray(s.drawn_jar_notes) ? s.drawn_jar_notes : [];
+    const favs = Array.isArray(s.fav_jar_notes) ? s.fav_jar_notes : [];
+    $('#bouquet-jar-meta').innerHTML = `
+      <div class="kv"><span>كشفت باقة الورد السرية</span><span>${s.bouquet_revealed ? 'إيه 💐 ✓' : 'مازال'}</span></div>
+      <div class="kv"><span>عدد الرسائل المسحوبة من الجرة</span><span>${drawn.length} من 18</span></div>
+    `;
+
+    $('#fav-notes-list').innerHTML = favs.length
+      ? favs.map((idx) => `<div class="fav-note">«${esc(JAR_NOTES[idx] || ('رسالة رقم ' + (Number(idx) + 1)))}»</div>`).join('')
+      : '<p class="muted-txt">ما حطت حتى رسالة في المفضلة بعد.</p>';
+
+    // Custom memories
+    const mems = Array.isArray(s.custom_memories) ? s.custom_memories : [];
+    if (mems.length) {
+      $('#memories-panel').style.display = 'block';
+      $('#memories-badge').textContent = `${mems.length}`;
+      $('#memories-grid').innerHTML = mems.map((m) => `
+        <div class="mem-card">
+          ${m.img && String(m.img).startsWith('data:image/') ? `<img src="${esc(m.img)}" alt="${esc(m.title)}">` : ''}
+          <div class="mem-body">
+            <h4>${esc(m.title || 'ذكرى')}</h4>
+            <div class="muted-txt" style="font-size:11.5px;margin-bottom:4px;">${esc(m.date || '')}</div>
+            <p>${esc(m.desc || '')}</p>
+          </div>
+        </div>
+      `).join('');
+    } else {
+      $('#memories-panel').style.display = 'none';
+    }
+
+    // Events for this session
+    const sessEvents = allEvents.filter((ev) => ev.session_id === s.session_id);
+    $('#events-badge').textContent = `${sessEvents.length} حدث`;
+    $('#events-list').innerHTML = sessEvents.length
+      ? sessEvents.map((ev) => {
+          const detail = ev.payload && typeof ev.payload === 'object' && ev.payload.detail ? ev.payload.detail : '';
+          return `
+            <div class="ev ${IMPORTANT_EVENTS.has(ev.event_type) ? 'important' : ''}">
+              <div>
+                <div class="ev-label">${esc(ev.event_label || ev.event_type)}</div>
+                ${detail ? `<div class="ev-detail">${esc(detail)}</div>` : ''}
+              </div>
+              <div class="ev-time">${esc(fmtTime(ev.created_at))}</div>
+            </div>
+          `;
+        }).join('')
+      : '<p class="muted-txt">مازال ما تسجلت حتى أحداث في هاد الجلسة.</p>';
+  }
+
+  // Events
+  $('#login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = $('#login-err');
+    errEl.classList.remove('show');
+    const btn = $('#login-btn');
+    btn.disabled = true;
+    btn.textContent = 'جاري التحقق…';
+    try {
+      const r = await fetch('/api/karim/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: $('#pw-input').value })
+      });
+      const data = await r.json();
+      if (r.ok && data.ok) {
+        $('#pw-input').value = '';
+        showDashboard();
+        await loadData(false);
+      } else if (data.error === 'missing_password_env') {
+        errEl.textContent = 'يلزم أولاً تضيف متغير KARIM_PASSWORD في إعدادات Railway → Variables.';
+        errEl.classList.add('show');
+      } else if (r.status === 429) {
+        errEl.textContent = 'محاولات كثيرة — استنى 15 دقيقة وحاول مرة أخرى.';
+        errEl.classList.add('show');
+      } else {
+        errEl.textContent = 'كلمة السر غير صحيحة.';
+        errEl.classList.add('show');
+      }
+    } catch {
+      errEl.textContent = 'خطأ في الاتصال بالسيرفر.';
+      errEl.classList.add('show');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'دخول للوحة ←';
+    }
+  });
+
+  $('#btn-logout').addEventListener('click', async () => {
+    await fetch('/api/karim/logout', { method: 'POST' }).catch(() => {});
+    showLogin();
+  });
+
+  $('#btn-refresh').addEventListener('click', () => loadData(false));
+  $('#btn-empty-refresh').addEventListener('click', () => loadData(false));
+
+  $('#session-select').addEventListener('change', (e) => {
+    activeSessionId = e.target.value;
+    renderSession(allSessions.find((s) => s.session_id === activeSessionId));
+  });
+
+  $('#btn-delete-session').addEventListener('click', async () => {
+    if (!activeSessionId) return;
+    if (!confirm('متأكد تحب تحذف هاد الجلسة وكل أحداثها نهائياً؟')) return;
+    const r = await fetch('/api/karim/session/' + encodeURIComponent(activeSessionId), { method: 'DELETE' });
+    if (r.ok) {
+      toast('تم حذف الجلسة.');
+      activeSessionId = '';
+      await loadData(true);
+    } else {
+      toast('تعذر حذف الجلسة.');
+    }
+  });
+
+  checkStatus();
+})();
+</script>
+</body>
+</html>

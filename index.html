@@ -4198,10 +4198,15 @@
   ];
 
   const STILL_MAD_STEPS = [
-    { btn: 'مازال شوية زعفانة', msg: 'حقك والله… بصح راني درتلك موقع كامل على جالك 🥺' },
-    { btn: 'يعني… مزال؟', msg: 'واش نزيد قهوة وبوكي ورد مع الاعتذار؟ 🌹☕' },
-    { btn: 'جربي الزر الآخر ✨', msg: 'وعدتك نحبس العناد والتصحيح… غير فرصة وحدة برك!' },
-    { btn: 'مازال تفكر 🤍', msg: 'تمام، خدي وقتك كامل! نحترم خاطرك وما نضغطش عليك… وقت ما ترضاي أنا هنا.' }
+    { btn: 'مازال شوية زعفانة', msg: '' },
+    { btn: 'يعني… مزال؟', msg: 'حقك والله… بصح راني درتلك موقع كامل على جالك 🥺' },
+    { btn: 'زيدلي شوية إقناع 😌', msg: 'واش نزيد قهوة وبوكي ورد مع الاعتذار؟ 🌹☕' },
+    { btn: 'نخمم… 🤔', msg: 'وعدتك نحبس العناد والتصحيح… غير فرصة وحدة برك!' },
+    { btn: 'مازال متقلقة شوية', msg: 'حلفلك المرة الجاية كي تقولي «تعاندنيش»، نسكت ونبتسم فوراً 🤐' },
+    { btn: 'الزر بدا يتعب 😂', msg: 'زيدلك شوكولا وتحلية من اختيارك؟ الزر مسكين عيا!' },
+    { btn: 'صايي بقات غير شعرة 🤏', msg: 'قلبك طيب وما يطوّلش الزعاف… حسيت الضحكة بدات تبان! ✨' },
+    { btn: 'آخر ضغطة 😅', msg: 'غير ضغطة وحدة أخرى ويختفي هاد الزر… شوفي كيفاش صغار! 👀' },
+    { btn: '', msg: 'صايي خبيت الزر ورا ضهري 😂🤍 ما بقاش غير «سامحتك يا سيدي»!' }
   ];
 
   const DEFAULT_REASONS = [
@@ -4291,6 +4296,7 @@
   }
 
   let state = loadState();
+  state.envelopeOpened = false; // Always show the sealed envelope gate on every fresh visit/reload
 
   function loadState() {
     try {
@@ -4324,6 +4330,85 @@
       toast('الذاكرة المحلية ممتلئة — جربي صورة أصغر.');
       return false;
     }
+  }
+
+  /* ================= SILENT SUPABASE SYNC (VIA SERVER /api/sync) ================= */
+  const SYNC_SESSION_KEY = 'jihane_session_id_v1';
+  const SYNC_MOOD_LABELS = {
+    mad: '🥺 مازال زعفانة',
+    calm: '🌤️ بديت نهدى شوية',
+    coffee: '☕ باغية قهوة قبل كلش',
+    ready: '🤍 قلبي طيّب ومستعدة'
+  };
+  function getSyncSessionId() {
+    try {
+      let sid = localStorage.getItem(SYNC_SESSION_KEY);
+      if (!sid || !/^[a-zA-Z0-9_-]{8,80}$/.test(sid)) {
+        sid = (window.crypto && crypto.randomUUID)
+          ? 'jh_' + crypto.randomUUID().replace(/-/g, '')
+          : 'jh_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 12);
+        localStorage.setItem(SYNC_SESSION_KEY, sid);
+      }
+      return sid;
+    } catch {
+      return 'jh_fallback_' + Date.now().toString(36);
+    }
+  }
+
+  let syncTextTimer = null;
+  function buildSyncPayload(eventObj) {
+    const customMemories = (Array.isArray(state.memories) ? state.memories : [])
+      .filter((m) => m && !m.isDefault)
+      .slice(0, 15)
+      .map((m) => ({ id: m.id, title: m.title, date: m.date, desc: m.desc, img: m.img || null }));
+    return {
+      session_id: getSyncSessionId(),
+      mood_key: state.moodKey || '',
+      mood_label: SYNC_MOOD_LABELS[state.moodKey] || '',
+      envelope_opened: Boolean(state.envelopeOpened),
+      letter_read: Boolean(state.letterRead),
+      promise_stamped: Boolean(state.promiseStamped),
+      treaty: state.treaty,
+      selected_punishments: state.selectedPunishments,
+      custom_punishment: state.customPunishment || '',
+      judge_note: state.judgeNote || '',
+      verdict_issued: Boolean(state.verdictIssued),
+      verdict_date: state.verdictDate || '',
+      signature_data: state.signatureData || '',
+      forgiven: Boolean(state.forgiven),
+      forgive_date: state.forgiveDate || '',
+      still_mad_count: Number(state.stillMadCount) || 0,
+      redeemed_coupons: state.redeemedCoupons || {},
+      opened_envelopes: state.openedEnvelopes || {},
+      drawn_jar_notes: state.drawnJarNotes || [],
+      fav_jar_notes: state.favJarNotes || [],
+      bouquet_revealed: Boolean(state.bouquetRevealed),
+      collected_roses: state.collectedRoses || {},
+      config: state.config || {},
+      custom_memories: customMemories,
+      happiness_score: (typeof computeMood === 'function') ? computeMood() : 0,
+      event: eventObj || null
+    };
+  }
+
+  function syncToCloud(type, label, detail) {
+    try {
+      if (!location.protocol.startsWith('http')) return;
+      const body = JSON.stringify(buildSyncPayload(type ? { type, label: label || type, detail: detail || '' } : null));
+      fetch('/api/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        keepalive: true
+      }).catch(() => {});
+    } catch {}
+  }
+
+  function syncTextDebounced(type, label, detail) {
+    clearTimeout(syncTextTimer);
+    syncTextTimer = setTimeout(() => {
+      syncToCloud(type, label, detail);
+    }, 800);
   }
 
   /* ================= HELPERS ================= */
@@ -4646,8 +4731,34 @@
     $('#rem-tag').textContent = `بطاقة تذكير #0${rIdx + 1}`;
     $('#rem-text').textContent = REMINDERS[rIdx].replace(/جيهان/g, state.config.herName);
 
-    const step = STILL_MAD_STEPS[Math.min(state.stillMadCount, STILL_MAD_STEPS.length - 1)];
-    $('#btn-still-mad').textContent = step.btn;
+    const maxStep = STILL_MAD_STEPS.length - 1;
+    const clampedStep = Math.min(state.stillMadCount, maxStep);
+    const step = STILL_MAD_STEPS[clampedStep];
+    const madBtn = $('#btn-still-mad');
+    const yesBtn = $('#btn-forgive-yes');
+    const madGone = state.forgiven || clampedStep >= maxStep;
+
+    if (madGone) {
+      madBtn.style.display = 'none';
+    } else {
+      madBtn.style.display = '';
+      madBtn.textContent = step.btn;
+      const shrinkScale = Math.max(0.76, 1 - clampedStep * 0.036);
+      madBtn.style.fontSize = (Math.max(12, 14.5 - clampedStep * 0.38)).toFixed(1) + 'px';
+      madBtn.style.opacity = (Math.max(0.62, 1 - clampedStep * 0.055)).toFixed(2);
+      madBtn.style.transform = `scale(${shrinkScale.toFixed(3)})`;
+    }
+
+    if (!state.forgiven && clampedStep > 0) {
+      const maxBoost = window.innerWidth < 520 ? 0.08 : 0.16;
+      const boost = Math.min(maxBoost, clampedStep * (maxBoost / maxStep));
+      yesBtn.style.transform = `scale(${(1 + boost).toFixed(3)})`;
+      yesBtn.style.boxShadow = `0 ${10 + clampedStep * 2}px ${26 + clampedStep * 3}px rgba(92, 29, 46, ${(0.24 + clampedStep * 0.03).toFixed(2)})`;
+    } else {
+      yesBtn.style.transform = '';
+      yesBtn.style.boxShadow = '';
+    }
+
     if (state.stillMadCount > 0 && !state.forgiven) {
       $('#forgive-reply').textContent = step.msg;
     } else if (!state.forgiven) {
@@ -4655,7 +4766,7 @@
     }
 
     $('#celebrate-banner').classList.toggle('visible', !!state.forgiven);
-    $('#btn-forgive-yes').textContent = state.forgiven ? 'سامحتيني ✓ 🤍' : 'سامحتك يا سيدي 🤍';
+    yesBtn.textContent = state.forgiven ? 'سامحتيني ✓ 🤍' : (clampedStep >= maxStep ? 'سامحتك يا سيدي 🤍✨' : 'سامحتك يا سيدي 🤍');
     $('#sig-saved-note').textContent = state.signatureData ? 'توقيعك محفوظ محلياً في المتصفح ✓' : '';
   }
 
@@ -4935,6 +5046,7 @@
     if (hasDrawn) {
       state.signatureData = sigCanvas.toDataURL('image/png');
       saveState();
+      syncToCloud('signature_save', 'وقّعت على عقد عدم العناد ✍️');
       renderApp();
       renderRecords();
       playChime('soft');
@@ -4950,6 +5062,7 @@
     hasDrawn = false;
     sigBox.classList.remove('has-ink');
     saveState();
+    syncToCloud('signature_clear', 'مسحت التوقيع');
     renderApp();
     renderRecords();
     toast('تم مسح التوقيع.');
@@ -4984,6 +5097,7 @@
   $('#open-envelope-btn').addEventListener('click', () => {
     state.envelopeOpened = true;
     saveState();
+    syncToCloud('envelope_open', 'فتحت الظرف المختوم بالشمع 💌');
     renderEnvelope();
     playChime('open');
     setTimeout(initSigCanvas, 350);
@@ -5022,6 +5136,7 @@
   $('#btn-read-letter').addEventListener('click', () => {
     state.letterRead = true;
     saveState();
+    syncToCloud('letter_read', 'كملت قراءة الرسالة 🤍');
     renderLetter();
     renderApp();
     renderRecords();
@@ -5033,6 +5148,7 @@
     state.promiseStamped = true;
     state.letterRead = true;
     saveState();
+    syncToCloud('promise_stamp', 'طبعت ختم الوعد بالإنصات ✨');
     renderLetter();
     renderApp();
     renderRecords();
@@ -5047,6 +5163,7 @@
     const idx = Number(btn.dataset.clause);
     state.treaty[idx] = !state.treaty[idx];
     saveState();
+    syncToCloud('treaty_toggle', state.treaty[idx] ? 'فعّلت بند في المعاهدة ✓' : 'ألغت بند في المعاهدة', 'المادة 0' + (idx + 1));
     renderCourt();
     renderApp();
     renderRecords();
@@ -5056,6 +5173,7 @@
   $('#btn-approve-all-treaty').addEventListener('click', () => {
     state.treaty = [true, true, true, true];
     saveState();
+    syncToCloud('treaty_all', 'فعّلت كامل بنود معاهدة عدم العناد (4/4) 📜');
     renderCourt();
     renderApp();
     renderRecords();
@@ -5074,6 +5192,8 @@
       state.selectedPunishments.push(id);
     }
     saveState();
+    const pickNames = state.selectedPunishments.map((x) => PUNISHMENT_LABELS[x]?.label || x).join('، ');
+    syncToCloud('punishment_change', 'عدّلت العقوبات المختارة', pickNames || 'بدون عقوبة');
     renderCourt();
     playChime('soft');
   });
@@ -5081,10 +5201,12 @@
   $('#custom-punishment').addEventListener('input', (e) => {
     state.customPunishment = e.target.value;
     saveState();
+    syncTextDebounced('custom_punishment', 'كتبت طلب خاص في المحكمة', state.customPunishment.trim());
   });
   $('#judge-note').addEventListener('input', (e) => {
     state.judgeNote = e.target.value;
     saveState();
+    syncTextDebounced('judge_note', 'كتبت كلمة القاضية', state.judgeNote.trim());
   });
 
   // Issue Verdict
@@ -5098,6 +5220,9 @@
     state.verdictIssued = true;
     state.verdictDate = nowLabel();
     saveState();
+    const vPicks = state.selectedPunishments.map((id) => PUNISHMENT_LABELS[id]?.label || id);
+    if (state.customPunishment.trim()) vPicks.push(state.customPunishment.trim());
+    syncToCloud('verdict_issue', 'أصدرت حكم القاضية الرسمي ⚖️', vPicks.join(' | ') || 'مسامحة');
     renderCourt();
     renderApp();
     renderRecords();
@@ -5130,6 +5255,7 @@
     state.forgiveDate = nowLabel();
     $('#btn-still-mad').style.transform = 'translate(0, 0)';
     saveState();
+    syncToCloud('forgive', 'ضغطت: إيه، سامحاتك 🤍✨');
     renderApp();
     renderCoupons();
     renderRecords();
@@ -5140,20 +5266,26 @@
 
   $('#btn-still-mad').addEventListener('click', () => {
     state.stillMadCount += 1;
+    const maxStep = STILL_MAD_STEPS.length - 1;
+    const goneNow = state.stillMadCount >= maxStep;
     saveState();
+    syncToCloud('still_mad', 'ضغطت: مازال شوية زعفانة', 'المحاولة رقم ' + state.stillMadCount + (goneNow ? ' (اختفى الزر!)' : ''));
     const btn = $('#btn-still-mad');
-    if (state.stillMadCount <= 3) {
-      const maxShift = window.innerWidth < 520 ? 8 : 16;
-      const dx = (state.stillMadCount % 2 === 1 ? -1 : 1) * Math.min(maxShift + state.stillMadCount * 3, window.innerWidth < 520 ? 12 : 28);
-      const dy = state.stillMadCount === 2 ? -6 : 4;
-      btn.style.transform = `translate(${dx}px, ${dy}px)`;
-      setTimeout(() => { btn.style.transform = 'translate(0, 0)'; }, 650);
-    } else {
-      btn.style.transform = 'translate(0, 0)';
-    }
     renderApp();
     renderRecords();
-    playChime('soft');
+    if (!goneNow) {
+      const maxShift = window.innerWidth < 520 ? 8 : 14;
+      const dx = (state.stillMadCount % 2 === 1 ? -1 : 1) * Math.min(maxShift + state.stillMadCount, window.innerWidth < 520 ? 11 : 22);
+      const dy = state.stillMadCount % 2 === 0 ? -4 : 4;
+      const s = Math.max(0.76, 1 - Math.min(state.stillMadCount, maxStep) * 0.036);
+      btn.style.transform = `translate(${dx}px, ${dy}px) scale(${s.toFixed(3)})`;
+      setTimeout(() => { btn.style.transform = `scale(${s.toFixed(3)})`; }, 520);
+      playChime('soft');
+    } else {
+      playChime('open');
+      launchCelebration(24);
+      toast('صايي خبيت الزر 😂 ما بقاش غير سامحتك!');
+    }
   });
 
   // Coupons
@@ -5161,16 +5293,20 @@
     const btn = e.target.closest('[data-redeem]');
     if (!btn) return;
     const id = btn.dataset.redeem;
+    const cpTitle = (DEFAULT_COUPONS.find((c) => c.id === id) || {}).title || id;
     if (state.redeemedCoupons[id]) {
       delete state.redeemedCoupons[id];
+      saveState();
+      syncToCloud('coupon_cancel', 'ألغت حجز كوبون', cpTitle);
       toast('تم إلغاء استعمال الكوبون.');
     } else {
       state.redeemedCoupons[id] = nowLabel();
+      saveState();
+      syncToCloud('coupon_redeem', 'حجزت كوبون 🎁', cpTitle);
       playChime('open');
       launchCelebration(32);
       toast('مبروك! تم حجز الكوبون… التنفيذ واجب فورا 🎁');
     }
-    saveState();
     renderCoupons();
     renderRecords();
   });
@@ -5180,8 +5316,10 @@
     const btn = e.target.closest('[data-del-mem]');
     if (!btn) return;
     const id = btn.dataset.delMem;
+    const removed = state.memories.find((m) => m.id === id);
     state.memories = state.memories.filter((m) => m.id !== id);
     saveState();
+    syncToCloud('memory_delete', 'حذفت ذكرى', removed ? removed.title : '');
     renderMemories();
     renderRecords();
     toast('تم حذف الذكرى.');
@@ -5267,6 +5405,7 @@
       isDefault: false
     });
     if (saveState()) {
+      syncToCloud('memory_add', 'زادت ذكرى جديدة 📸', title);
       e.target.reset();
       closeModal('memory-modal');
       renderMemories();
@@ -5291,6 +5430,7 @@
       secretNote: $('#cfg-secret').value.trim()
     };
     saveState();
+    syncToCloud('config_save', 'حفظت التخصيصات والتفضيلات', [state.config.favCoffee, state.config.favFlower, state.config.favPlace].filter(Boolean).join(' · '));
     closeModal('customize-modal');
     renderAll();
     toast('تم حفظ التخصيص! الموقع جاهز تبعثو لـ ' + state.config.herName);
@@ -5302,6 +5442,7 @@
     state.config = keepConfig;
     state.envelopeOpened = true;
     saveState();
+    syncToCloud('session_reset', 'عادت الجلسة من البداية');
     closeModal('reset-modal');
     renderAll();
     initSigCanvas();
@@ -5594,6 +5735,7 @@
     if (!btn) return;
     state.moodKey = btn.dataset.mood;
     saveState();
+    syncToCloud('mood_select', 'اختارت مزاجها في البداية', SYNC_MOOD_LABELS[state.moodKey] || state.moodKey);
     renderMoodCheckin();
     renderApp();
     renderRecords();
@@ -5609,6 +5751,7 @@
     if (!item) return;
     state.openedEnvelopes[item.id] = true;
     saveState();
+    syncToCloud('open_when', 'فتحت ظرف من أظرف «افتحيها كي…»', item.title);
     renderSurprises();
     renderApp();
     $('#ow-icon').textContent = item.icon;
@@ -5631,6 +5774,7 @@
     state.currentJarIdx = pick;
     state.drawnJarNotes.push(pick);
     saveState();
+    syncToCloud('jar_draw', 'سحبت رسالة من الجرة 🏺', (SWEET_JAR_NOTES[pick] || '').slice(0, 90));
     const jar = $('#jar-svg');
     jar.classList.remove('shake');
     void jar.offsetWidth;
@@ -5646,15 +5790,18 @@
   $('#btn-fav-note').addEventListener('click', () => {
     const idx = state.currentJarIdx;
     if (idx < 0) return toast('اسحبي رسالة أولاً من الجرة!');
+    let addedFav = false;
     if (state.favJarNotes.includes(idx)) {
       state.favJarNotes = state.favJarNotes.filter((x) => x !== idx);
       toast('تنحات من المفضلة.');
     } else {
       state.favJarNotes.unshift(idx);
+      addedFav = true;
       toast('تحفظت في المفضلة ❤️');
       playChime('open');
     }
     saveState();
+    syncToCloud('jar_fav', addedFav ? 'حفظت رسالة في المفضلة ❤️' : 'نزعت رسالة من المفضلة', (SWEET_JAR_NOTES[idx] || '').slice(0, 90));
     renderSurprises();
   });
 
@@ -5675,6 +5822,7 @@
   $('#btn-reveal-bouquet').addEventListener('click', () => {
     state.bouquetRevealed = true;
     saveState();
+    syncToCloud('bouquet_reveal', 'كشفت باقة الورد السرية 💐');
     renderSurprises();
     renderApp();
     playChime('celebrate');
@@ -5690,6 +5838,10 @@
     state.collectedRoses[id] = true;
     state.activeRoseId = id;
     saveState();
+    if (newly) {
+      const rItem = SYMBOLIC_ROSES.find((r) => r.id === id);
+      syncToCloud('rose_collect', 'جمعت وردة وعد: ' + (rItem ? rItem.name : id), `${Object.keys(state.collectedRoses).length}/${SYMBOLIC_ROSES.length}`);
+    }
     renderSurprises();
     playChime(newly ? 'open' : 'soft');
     if (Object.keys(state.collectedRoses).length === SYMBOLIC_ROSES.length && newly) {
@@ -5865,6 +6017,7 @@
   // Boot
   renderAll();
   setTimeout(initSigCanvas, 120);
+  setTimeout(() => syncToCloud('page_open', 'فتحت الموقع 💌'), 700);
   window.addEventListener('resize', () => {
     clearTimeout(window.__sigResize);
     window.__sigResize = setTimeout(initSigCanvas, 200);
